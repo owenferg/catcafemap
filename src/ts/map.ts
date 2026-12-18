@@ -17,7 +17,7 @@ export function createMap(token: string): mapboxgl.Map {
         colorLand: "#ffffff",
         colorWater: "#f4cedf",
         colorGreenspace: "#f5f0f3",
-        colorAdminBoundaries: "#c58ba5",
+        colorAdminBoundaries: "#8f4c6c",
         colorMotorways: "#eabbd0",
         colorTrunks: "#f3d4e2",
         colorRoads: "#ffffff",
