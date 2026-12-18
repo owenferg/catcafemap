@@ -28,6 +28,37 @@ export function createMap(token: string): mapboxgl.Map {
     },
   });
 
+  map.on("style.load", () => {
+    map.addSource("country-borders", {
+      type: "vector",
+      url: "mapbox://mapbox.mapbox-streets-v8",
+    });
+
+    map.addLayer({
+      id: "country-boundaries",
+      type: "line",
+      slot: "middle",
+      source: "country-borders",
+      "source-layer": "admin",
+      filter: [
+        "all",
+        ["==", ["get", "admin_level"], 0],
+        ["==", ["get", "maritime"], "false"],
+        ["==", ["get", "disputed"], "false"],
+        ["match", ["get", "worldview"], ["all", "US"], true, false],
+      ],
+      layout: {
+        "line-join": "round",
+        "line-cap": "round",
+      },
+      paint: {
+        "line-color": "#a8748c",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 2, 1.8, 5, 2.6, 10, 3.6],
+        "line-opacity": 0.9,
+      },
+    });
+  });
+
   map.addControl(new mapboxgl.NavigationControl(), "top-left");
   return map;
 }
