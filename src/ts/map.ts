@@ -25,5 +25,5 @@ export function fitMapToCafes(map: mapboxgl.Map, cafes: CatCafeFeature[]): void 
 }
 
 export function flyToCafe(map: mapboxgl.Map, cafe: CatCafeFeature): void {
-  map.flyTo({ center: cafeCoordinates(cafe), zoom: Math.max(map.getZoom(), 12) });
+  map.flyTo({ center: cafeCoordinates(cafe), zoom: Math.max(map.getZoom(), 15) });
 }
