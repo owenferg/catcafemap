@@ -7,9 +7,25 @@ export function createMap(token: string): mapboxgl.Map {
 
   const map = new mapboxgl.Map({
     container: "map",
-    style: "mapbox://styles/mapbox/streets-v12",
+    style: "mapbox://styles/mapbox/standard",
     center: [-98, 45],
     zoom: 3,
+    config: {
+      basemap: {
+        theme: "faded",
+        lightPreset: "day",
+        colorLand: "#ffffff",
+        colorWater: "#f4cedf",
+        colorGreenspace: "#f5f0f3",
+        colorAdminBoundaries: "#c58ba5",
+        colorMotorways: "#eabbd0",
+        colorTrunks: "#f3d4e2",
+        colorRoads: "#ffffff",
+        colorPlaceLabels: "#5a4952",
+        showPointOfInterestLabels: false,
+        show3dObjects: false,
+      },
+    },
   });
 
   map.addControl(new mapboxgl.NavigationControl(), "top-left");
